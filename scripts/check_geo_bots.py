@@ -24,7 +24,7 @@ def main() -> None:
         robots = c.get(base + "/robots.txt")
         llms = c.get(base + "/llms.txt")
 
-    jsonld_count = len(re.findall(r'type=["']application/ld\+json["']', home.text, re.I))
+    jsonld_count = len(re.findall(r'type=["\']application/ld\+json["\']', home.text, re.I))
     llms_body = llms.text.strip()
     llms_ok = (
         llms.status_code == 200
